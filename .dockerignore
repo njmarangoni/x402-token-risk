@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+.env.local
+scripts/.testwallet
+*.log
+npm-debug.log*
+.DS_Store
+README.md

@@ -1,0 +1,29 @@
+# Render.com blueprint — one public HTTPS service for the x402 token-risk API.
+# Render gives you a free *.onrender.com HTTPS URL, which is exactly what x402scan
+# crawlers and paying agents need to reach a 402 challenge.
+#
+# Deploy:
+#   1. Push this repo to GitHub.
+#   2. Render Dashboard → New → Blueprint → pick the repo.
+#   3. Set the secret env vars below in the Render UI (NOT committed):
+#        PAY_TO_ADDRESS  = your Base USDC receiving address
+#        X402_MODE       = testnet   (flip to mainnet when ready)
+#        FACILITATOR_URL = (mainnet only) your Coinbase CDP facilitator URL
+#   4. Deploy. Your service is live at https://<name>.onrender.com
+#
+services:
+  - type: web
+    name: x402-token-risk-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Render injects its own PORT; the app already honors process.env.PORT.
+      - key: X402_MODE
+        value: testnet # change to "mainnet" in the dashboard when you go live
+      - key: PAY_TO_ADDRESS
+        sync: false # set in the Render UI — never commit your address here
+      - key: FACILITATOR_URL
+        sync: false # set for mainnet (Coinbase CDP); optional on testnet
