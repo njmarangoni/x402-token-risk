@@ -23,6 +23,10 @@ import { assessToken, assessTokens } from "./providers/tokenRisk.js";
 
 const app = express();
 app.disable("x-powered-by");
+// Behind Render/most PaaS proxies, TLS is terminated upstream and the app receives
+// plain HTTP. Trusting the proxy makes Express honor X-Forwarded-Proto, so the x402
+// challenge advertises the canonical https:// resource URL (what crawlers expect).
+app.set("trust proxy", true);
 
 // ── Free, unpaid routes (must be registered BEFORE the payment middleware) ──
 
